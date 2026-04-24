@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { carsData, brands, bodyTypes, ICar } from "../data/cars";
+import { Link, useNavigate } from "react-router-dom";
+import { brands, bodyTypes } from "../data/cars";
+import type { ICar } from "../data/cars";
 import { CarCard } from "../components/CarCard";
 import { Search, ArrowRight } from "lucide-react";
 import {
@@ -13,6 +14,7 @@ import {
 import { useFeaturedCars } from "../hooks/useCars";
 
 export function HomePage() {
+  const navigate = useNavigate();
   const [selectedBrand, setSelectedBrand] = useState<string>("");
   const [selectedBodyType, setSelectedBodyType] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<string>("");
@@ -30,11 +32,18 @@ export function HomePage() {
 
   const handleQuickSearch = () => {
     const params = new URLSearchParams();
-    if (selectedBrand) params.append("brand", selectedBrand);
-    if (selectedBodyType) params.append("bodyType", selectedBodyType);
-    if (maxPrice) params.append("maxPrice", maxPrice);
+    if (selectedBrand && selectedBrand !== "all") {
+      params.append("brand", selectedBrand);
+    }
+    if (selectedBodyType && selectedBodyType !== "all") {
+      params.append("bodyType", selectedBodyType);
+    }
+    if (maxPrice && maxPrice !== "all") {
+      params.append("maxPrice", maxPrice);
+    }
 
-    window.location.href = `/browse?${params.toString()}`;
+    const query = params.toString();
+    navigate(query ? `/browse?${query}` : "/browse");
   };
 
   return (

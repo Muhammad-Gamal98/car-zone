@@ -1,24 +1,26 @@
 import { useState, useEffect, useMemo } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useCars } from "../hooks/useCars";
 import { CarCard } from "../components/CarCard";
 import { Spinner } from "../components/Spinner";
 import { Pagination } from "../components/Pagination";
-import { FilterSidebar, Filters } from "../components/FilterSidebar";
-import { ICar } from "../data/cars";
+import { FilterSidebar } from "../components/FilterSidebar";
+import type { Filters } from "../components/FilterSidebar";
+import type { ICar } from "../data/cars";
 
 export function BrowseCarsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   // Initialize page from search param, default to 1
   const initialPage = parseInt(searchParams.get("page") || "1", 10);
   const [page, setPage] = useState(initialPage);
   const [compareCars, setCompareCars] = useState<ICar[]>([]);
 
-  const { data, isLoading, isError } = useCars();
+  const { data, isLoading } = useCars();
 
-  const cars = data?.data || [];
+  const cars: ICar[] = data?.data || [];
   const meta = data?.meta || {};
+  const brandParam = searchParams.get("brand");
+  const bodyTypeParam = searchParams.get("bodyType");
 
   // Load compare cars from localStorage
   useEffect(() => {
@@ -37,12 +39,12 @@ export function BrowseCarsPage() {
       );
       return 300000;
     }
-    return Math.max(...cars.map((car: any) => car.price));
+    return Math.max(...cars.map((car) => car.price));
   }, [cars]);
 
   const minPrice = useMemo(() => {
     if (!cars || cars.length === 0) return 0;
-    return Math.min(...cars.map((car: any) => car.price));
+    return Math.min(...cars.map((car) => car.price));
   }, [cars]);
   useEffect(() => {
     setFilters((prev) => ({
@@ -56,10 +58,8 @@ export function BrowseCarsPage() {
     setPage(initialPage);
   }, [initialPage]);
   const [filters, setFilters] = useState<Filters>({
-    brands: searchParams.get("brand") ? [searchParams.get("brand")!] : [],
-    bodyTypes: searchParams.get("bodyType")
-      ? [searchParams.get("bodyType")!]
-      : [],
+    brands: brandParam ? [brandParam] : [],
+    bodyTypes: bodyTypeParam ? [bodyTypeParam] : [],
     fuelTypes: [],
     transmissions: [],
     priceRange: [
@@ -70,7 +70,7 @@ export function BrowseCarsPage() {
   });
   const filteredCars = useMemo(() => {
     if (!cars) return [];
-    return cars.filter((car: any) => {
+    return cars.filter((car) => {
       // Brand filter
       const brandName =
         typeof car.brand === "object" ? car.brand.name : car.brand;
@@ -160,11 +160,22 @@ export function BrowseCarsPage() {
       <div className="flex-1 p-8">
         <div className="max-w-6xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-4xl text-black mb-2">Browse Cars</h1>
-            <p className="text-gray-600">
-              Found {filteredCars.length}{" "}
-              {filteredCars.length === 1 ? "vehicle" : "vehicles"}
-            </p>
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <div>
+                <h1 className="text-4xl text-black mb-2">Browse Cars</h1>
+                <p className="text-gray-600">
+                  Found {filteredCars.length}{" "}
+                  {filteredCars.length === 1 ? "vehicle" : "vehicles"}
+                </p>
+              </div>
+
+              <Link
+                to="/admin/cars/new"
+                className="rounded-lg bg-black px-5 py-3 text-white transition-colors hover:bg-gray-800"
+              >
+                Add Car
+              </Link>
+            </div>
           </div>
 
           {/* Compare Bar */}
@@ -226,6 +237,7 @@ export function BrowseCarsPage() {
                 No cars match your current filters
               </p>
               <button
+                type="button"
                 onClick={() =>
                   setFilters({
                     brands: [],

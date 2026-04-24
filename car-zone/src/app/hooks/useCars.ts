@@ -1,10 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { API_HOST } from "../data/apiConfig";
-import { ICar } from "../data/cars";
+import type { CarMutationPayload } from "../data/carForm";
+import type { ICar } from "../data/cars";
+
+interface CarsMeta {
+  page?: number;
+  totalPages?: number;
+  [key: string]: unknown;
+}
 
 export interface CarsApiResponse {
   data: ICar[];
-  meta: Record<string, any>;
+  meta: CarsMeta;
 }
 
 export function useCars({
@@ -15,10 +22,8 @@ export function useCars({
     queryKey: ["cars", page, limit],
     queryFn: async () => {
       const res = await fetch(`${API_HOST}/cars?page=${page}&limit=${limit}`);
-      const json = await res.json();
-      // console.log("🚀 ~ useCars ~ res:", json);
       if (!res.ok) throw new Error("Failed to fetch cars");
-      return json;
+      return res.json();
     },
   });
 }
@@ -64,16 +69,64 @@ export function useFeaturedCars({
 }
 
 export function useCarDetails(carId?: string) {
-  if (!carId) {
-    throw new Error("Car ID is required to fetch car details");
-  }
   return useQuery({
     queryKey: ["carDetails", carId],
+    enabled: Boolean(carId),
     queryFn: async () => {
       const res = await fetch(`${API_HOST}/cars/${carId}`);
-      const json = await res.json();
       if (!res.ok) throw new Error("Failed to fetch car details");
-      return json;
+      return res.json();
+    },
+  });
+}
+
+async function saveCar(
+  url: string,
+  method: "POST" | "PATCH",
+  payload: CarMutationPayload,
+) {
+  const res = await fetch(url, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const json = await res.json();
+
+  if (!res.ok) {
+    throw new Error(json.message || "Failed to save car");
+  }
+
+  return json;
+}
+
+export function useCreateCar() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: CarMutationPayload) =>
+      saveCar(`${API_HOST}/cars`, "POST", payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cars"] });
+      queryClient.invalidateQueries({ queryKey: ["allCars"] });
+      queryClient.invalidateQueries({ queryKey: ["featuredCars"] });
+    },
+  });
+}
+
+export function useUpdateCar(carId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: CarMutationPayload) =>
+      saveCar(`${API_HOST}/cars/${carId}`, "PATCH", payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cars"] });
+      queryClient.invalidateQueries({ queryKey: ["allCars"] });
+      queryClient.invalidateQueries({ queryKey: ["featuredCars"] });
+      queryClient.invalidateQueries({ queryKey: ["carDetails", carId] });
     },
   });
 }
