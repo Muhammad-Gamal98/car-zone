@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ICar } from "../data/cars";
 import { ArrowLeft, Check, Phone, Calendar } from "lucide-react";
 import { useCarDetails, useAllCars } from "../hooks/useCars";
 import { Spinner } from "../components/Spinner";
+import type { ICar } from "../data/cars";
 
 export function CarDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -81,7 +81,7 @@ export function CarDetailsPage() {
             <div className="mb-4">
               <img
                 src={images[selectedImage]}
-                alt={`${carDetailsData.brand} ${carDetailsData.model}`}
+                alt={`${carDetailsData.brand.name} ${carDetailsData.model}`}
                 className="w-full h-[500px] object-cover rounded-lg"
               />
             </div>
@@ -91,7 +91,8 @@ export function CarDetailsPage() {
               <div className="grid grid-cols-4 gap-3">
                 {images.map((image: string, index: number) => (
                   <button
-                    key={index}
+                    key={image}
+                    type="button"
                     onClick={() => setSelectedImage(index)}
                     className={`aspect-video rounded-lg overflow-hidden border-2 transition-all ${
                       selectedImage === index
@@ -175,8 +176,8 @@ export function CarDetailsPage() {
               <h2 className="text-2xl text-black mb-4">Key Features</h2>
               <div className="grid grid-cols-2 gap-3">
                 {carDetailsData.features.map(
-                  (feature: string, index: number) => (
-                    <div key={index} className="flex items-start gap-2">
+                  (feature: string) => (
+                    <div key={feature} className="flex items-start gap-2">
                       <Check
                         size={20}
                         className="text-black mt-0.5 flex-shrink-0"
@@ -190,7 +191,15 @@ export function CarDetailsPage() {
 
             {/* Action Buttons */}
             <div className="space-y-3">
+              <Link
+                to={`/admin/cars/${carDetailsData.id}/edit`}
+                className="block w-full rounded-lg border border-gray-300 bg-white py-4 text-center text-black transition-colors hover:border-black"
+              >
+                Edit Car
+              </Link>
+
               <button
+                type="button"
                 onClick={handleAddToCompare}
                 disabled={isInCompare}
                 className={`w-full py-4 rounded-lg border-2 transition-colors ${
@@ -212,11 +221,17 @@ export function CarDetailsPage() {
               )}
 
               <div className="grid grid-cols-2 gap-3">
-                <button className="bg-black text-white py-4 rounded-lg hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  className="bg-black text-white py-4 rounded-lg hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
+                >
                   <Calendar size={20} />
                   Schedule Test Drive
                 </button>
-                <button className="bg-black text-white py-4 rounded-lg hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  className="bg-black text-white py-4 rounded-lg hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
+                >
                   <Phone size={20} />
                   Contact Dealer
                 </button>

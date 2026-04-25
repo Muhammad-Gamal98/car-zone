@@ -1,12 +1,12 @@
 export interface ICar {
   id: string;
-  brand: { name: string };
+  brand: { id?: string; name: string };
   model: string;
   year: number;
   price: number;
-  bodyType: { name: string };
-  fuelType: { name: string };
-  transmission: { name: string };
+  bodyType: { id?: string; name: string };
+  fuelType: { id?: string; name: string };
+  transmission: { id?: string; name: string };
   mileage: string;
   engine: string;
   seating: number;
