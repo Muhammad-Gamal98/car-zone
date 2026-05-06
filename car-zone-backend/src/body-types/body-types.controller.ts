@@ -11,6 +11,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { BodyTypesService } from './body-types.service';
 import { CreateBodyTypeDto } from './dto/create-body-type.dto';
 import { UpdateBodyTypeDto } from './dto/update-body-type.dto';
+import { IsPublic } from 'src/auth/decorators/is-public.decorator';
 
 @ApiTags('body-types')
 @Controller('body-types')
@@ -24,6 +25,7 @@ export class BodyTypesController {
     return this.bodyTypesService.create(createBodyTypeDto);
   }
 
+  @IsPublic()
   @Get()
   @ApiOperation({ summary: 'Get all body types' })
   @ApiResponse({ status: 200, description: 'Returns all body types' })

@@ -93,6 +93,14 @@ export class CarsService {
     return car;
   }
 
+  async findById(id: string): Promise<CarDocument> {
+    const car = await this.carsRepository.findById(id);
+    if (!car) {
+      throw new NotFoundException(`Car with ID "${id}" not found`);
+    }
+    return car;
+  }
+
   async update(id: string, updateCarDto: UpdateCarDto): Promise<CarDocument> {
     const updatedCar = await this.carsRepository.updateWithPopulate(
       id,

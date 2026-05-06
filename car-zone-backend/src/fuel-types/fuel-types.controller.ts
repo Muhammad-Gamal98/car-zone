@@ -11,6 +11,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { FuelTypesService } from './fuel-types.service';
 import { CreateFuelTypeDto } from './dto/create-fuel-type.dto';
 import { UpdateFuelTypeDto } from './dto/update-fuel-type.dto';
+import { IsPublic } from 'src/auth/decorators/is-public.decorator';
 
 @ApiTags('fuel-types')
 @Controller('fuel-types')
@@ -24,6 +25,7 @@ export class FuelTypesController {
     return this.fuelTypesService.create(createFuelTypeDto);
   }
 
+  @IsPublic()
   @Get()
   @ApiOperation({ summary: 'Get all fuel types' })
   @ApiResponse({ status: 200, description: 'Returns all fuel types' })

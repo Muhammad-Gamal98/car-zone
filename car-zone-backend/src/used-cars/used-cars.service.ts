@@ -39,6 +39,14 @@ export class UsedCarsService {
     return usedCar;
   }
 
+  async findById(id: string): Promise<UsedCarDocument> {
+    const usedCar = await this.usedCarsRepository.findById(id);
+    if (!usedCar) {
+      throw new NotFoundException(`Used car with ID ${id} not found`);
+    }
+    return usedCar;
+  }
+
   async update(
     id: string,
     updateUsedCarDto: UpdateUsedCarDto,

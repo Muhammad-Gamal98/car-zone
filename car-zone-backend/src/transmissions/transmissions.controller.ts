@@ -11,6 +11,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { TransmissionsService } from './transmissions.service';
 import { CreateTransmissionDto } from './dto/create-transmission.dto';
 import { UpdateTransmissionDto } from './dto/update-transmission.dto';
+import { IsPublic } from 'src/auth/decorators/is-public.decorator';
 
 @ApiTags('transmissions')
 @Controller('transmissions')
@@ -27,6 +28,7 @@ export class TransmissionsController {
     return this.transmissionsService.create(createTransmissionDto);
   }
 
+  @IsPublic()
   @Get()
   @ApiOperation({ summary: 'Get all transmission types' })
   @ApiResponse({ status: 200, description: 'Returns all transmissions' })

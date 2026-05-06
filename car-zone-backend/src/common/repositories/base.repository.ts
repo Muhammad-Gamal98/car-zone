@@ -76,6 +76,12 @@ export abstract class BaseRepository<
       .exec();
   }
 
+  async findByIdAndUpdate(id: string, data: TUpdate): Promise<T | null> {
+    return this.entityModel
+      .findByIdAndUpdate(id, data as UpdateQuery<T>, { new: true })
+      .exec();
+  }
+
   async delete(id: string): Promise<T | null> {
     return this.entityModel.findByIdAndDelete(id).exec();
   }

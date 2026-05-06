@@ -19,10 +19,10 @@ export class CarsRepository extends BaseRepository<
   async findByIdWithPopulate(id: string): Promise<CarDocument> {
     return this.entityModel
       .findById(id)
-      .populate('brand',{name:1})
-      .populate('bodyType',{name:1})
-      .populate('fuelType',{name:1})
-      .populate('transmission',{name:1})
+      .populate('brand', { name: 1 })
+      .populate('bodyType', { name: 1 })
+      .populate('fuelType', { name: 1 })
+      .populate('transmission', { name: 1 })
       .exec();
   }
 

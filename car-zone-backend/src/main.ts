@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
@@ -7,6 +8,8 @@ import { AllExceptionsFilter } from './common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Enable cookie parsing for authentication
+  app.use(cookieParser());
   // Global exception filter
   app.useGlobalFilters(new AllExceptionsFilter());
 
@@ -34,6 +37,7 @@ async function bootstrap() {
     .addTag('fuel-types', 'Fuel type management endpoints')
     .addTag('transmissions', 'Transmission management endpoints')
     .addTag('spare-parts', 'Spare parts management endpoints')
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

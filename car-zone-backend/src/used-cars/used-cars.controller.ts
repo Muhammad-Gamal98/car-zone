@@ -23,6 +23,7 @@ import { UpdateUsedCarDto } from './dto/update-used-car.dto';
 import { FilterUsedCarsDto } from './dto/filter-used-cars.dto';
 import { UsedCar } from './schemas/used-car.schema';
 import { CarCondition, ServiceHistory } from './enums/used-car.enums';
+import { IsPublic } from 'src/auth/decorators/is-public.decorator';
 
 @ApiTags('used-cars')
 @Controller('used-cars')
@@ -42,6 +43,7 @@ export class UsedCarsController {
     return this.usedCarsService.create(createUsedCarDto);
   }
 
+  @IsPublic()
   @Get()
   @ApiOperation({ summary: 'Get all used cars with pagination and filters' })
   @ApiResponse({
@@ -53,6 +55,7 @@ export class UsedCarsController {
     return this.usedCarsService.findAll(filterDto);
   }
 
+  @IsPublic()
   @Get('brands')
   @ApiOperation({ summary: 'Get all unique used car brands' })
   @ApiResponse({
@@ -64,6 +67,7 @@ export class UsedCarsController {
     return this.usedCarsService.getBrands();
   }
 
+  @IsPublic()
   @Get('conditions')
   @ApiOperation({ summary: 'Get all car condition options' })
   @ApiResponse({

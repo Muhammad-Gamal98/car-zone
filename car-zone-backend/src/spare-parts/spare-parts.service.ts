@@ -85,6 +85,14 @@ export class SparePartsService {
     return sparePart;
   }
 
+  async findById(id: string): Promise<SparePartDocument> {
+    const sparePart = await this.sparePartsRepository.findById(id);
+    if (!sparePart) {
+      throw new NotFoundException(`Spare part with ID "${id}" not found`);
+    }
+    return sparePart;
+  }
+
   async findByPartNumber(partNumber: string): Promise<SparePartDocument> {
     const sparePart =
       await this.sparePartsRepository.findByPartNumber(partNumber);

@@ -11,6 +11,10 @@ import { TransmissionsModule } from './transmissions/transmissions.module';
 import { SeederModule } from './seeder/seeder.module';
 import { SparePartsModule } from './spare-parts/spare-parts.module';
 import { UsedCarsModule } from './used-cars/used-cars.module';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
+import { ReservationModule } from './reservation/reservation.module';
 
 @Module({
   imports: [
@@ -18,6 +22,8 @@ import { UsedCarsModule } from './used-cars/used-cars.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
+    UsersModule,
+    AuthModule,
     DatabaseModule,
     CarsModule,
     BrandsModule,
@@ -27,8 +33,15 @@ import { UsedCarsModule } from './used-cars/used-cars.module';
     SeederModule,
     SparePartsModule,
     UsedCarsModule,
+    ReservationModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: 'APP_GUARD',
+      useClass: JwtAuthGuard,
+    },
+  ],
 })
 export class AppModule {}

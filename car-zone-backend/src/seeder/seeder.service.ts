@@ -9,6 +9,9 @@ import { Transmission } from '../transmissions/schemas/transmission.schema';
 import { Car } from '../cars/schemas/car.schema';
 import { UsedCar } from '../used-cars/schemas/used-car.schema';
 import { SparePart } from '../spare-parts/schemas/spare-part.schema';
+import { UsersService } from '../users/users.service';
+import * as bcrypt from 'bcrypt';
+import { UserRole } from '../users/schemas/user.schema';
 import {
   CarCondition,
   ServiceHistory,
@@ -27,12 +30,46 @@ export class SeederService implements OnModuleInit {
     @InjectModel(Car.name) private carModel: Model<Car>,
     @InjectModel(UsedCar.name) private usedCarModel: Model<UsedCar>,
     @InjectModel(SparePart.name) private sparePartsModel: Model<SparePart>,
+    private readonly usersService: UsersService,
   ) {}
 
   async onModuleInit() {
+    await this.seedAdmin();
     await this.seed();
     await this.usedCarSeeder();
     await this.sparePartSeeder();
+  }
+
+  async seedAdmin() {
+    const email = process.env.SEED_ADMIN_EMAIL || 'superadmin@carzone.com';
+    const password = process.env.SEED_ADMIN_PASSWORD || 'super123';
+
+    if (!email || !password) {
+      this.logger.error(
+        '❌ SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD must be set in .env',
+      );
+      return;
+    }
+
+    const existing = await this.usersService.findByEmail(email);
+    if (existing) {
+      this.logger.warn('⚠️  Admin already exists — skipping');
+      return;
+    }
+
+    const hashPassword = await bcrypt.hash(password, 10);
+    await this.usersService.create({
+      email,
+      userName: 'admin',
+      phone: null,
+      address: null,
+      hashPassword,
+      role: UserRole.ADMIN,
+    });
+
+    this.logger.log('✅ Super admin created successfully');
+    this.logger.log(`   Email:    ${email}`);
+    this.logger.warn('⚠️  Please change the password after first login!');
   }
   async sparePartSeeder() {
     const sparePartsCount = await this.sparePartsModel.countDocuments();

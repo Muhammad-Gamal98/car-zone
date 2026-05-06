@@ -13,6 +13,7 @@ import { SparePartsService } from './spare-parts.service';
 import { CreateSparePartDto } from './dto/create-spare-part.dto';
 import { UpdateSparePartDto } from './dto/update-spare-part.dto';
 import { FilterSparePartsDto } from './dto/filter-spare-parts.dto';
+import { IsPublic } from 'src/auth/decorators/is-public.decorator';
 
 @ApiTags('spare-parts')
 @Controller('spare-parts')
@@ -27,6 +28,7 @@ export class SparePartsController {
     return this.sparePartsService.create(createSparePartDto);
   }
 
+  @IsPublic()
   @Get()
   @ApiOperation({ summary: 'Get all spare parts with pagination and filters' })
   @ApiResponse({
@@ -37,6 +39,7 @@ export class SparePartsController {
     return this.sparePartsService.findAll(filterDto);
   }
 
+  @IsPublic()
   @Get('categories')
   @ApiOperation({ summary: 'Get all part categories' })
   @ApiResponse({ status: 200, description: 'Returns list of categories' })
@@ -44,6 +47,7 @@ export class SparePartsController {
     return this.sparePartsService.getCategories();
   }
 
+  @IsPublic()
   @Get('brands')
   @ApiOperation({ summary: 'Get all part brands' })
   @ApiResponse({ status: 200, description: 'Returns list of brands' })

@@ -20,6 +20,7 @@ import {
   SparePart,
   SparePartSchema,
 } from 'src/spare-parts/schemas/spare-part.schema';
+import { UsersModule } from 'src/users/users.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import {
       { name: UsedCar.name, schema: UsedCarSchema },
       { name: SparePart.name, schema: SparePartSchema },
     ]),
+    UsersModule,
   ],
   providers: [SeederService],
   exports: [SeederService],

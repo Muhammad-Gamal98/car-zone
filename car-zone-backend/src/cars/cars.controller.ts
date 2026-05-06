@@ -13,6 +13,7 @@ import { CarsService } from './cars.service';
 import { CreateCarDto } from './dto/create-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
 import { FilterCarsDto } from './dto/filter-cars.dto';
+import { IsPublic } from 'src/auth/decorators/is-public.decorator';
 
 @ApiTags('cars')
 @Controller('cars')
@@ -27,6 +28,7 @@ export class CarsController {
     return this.carsService.create(createCarDto);
   }
 
+  @IsPublic()
   @Get()
   @ApiOperation({ summary: 'Get all cars with pagination and filters' })
   @ApiResponse({ status: 200, description: 'Returns paginated list of cars' })
@@ -34,6 +36,7 @@ export class CarsController {
     return this.carsService.findAll(filterDto);
   }
 
+  @IsPublic()
   @Get(':id')
   @ApiOperation({ summary: 'Get a car by ID' })
   @ApiParam({ name: 'id', description: 'Car ID' })

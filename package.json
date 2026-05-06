@@ -7,9 +7,11 @@
   ],
   "scripts": {
     "install:all": "npm install",
-    "dev": "concurrently \"npm run --prefix car-zone-backend start\" \"npm run --prefix car-zone dev\""
+    "dev": "concurrently \"npm run --prefix car-zone-backend start\" \"wait-on tcp:3000 && npm run --prefix car-zone dev\""
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "npm-run-all": "^4.1.5",
+    "wait-on": "^9.0.5"
   }
 }
