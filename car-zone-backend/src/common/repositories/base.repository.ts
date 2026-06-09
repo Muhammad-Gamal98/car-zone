@@ -4,6 +4,7 @@ import {
   UpdateQuery,
   QueryOptions,
   Document,
+  PipelineStage,
 } from 'mongoose';
 
 /**
@@ -44,6 +45,10 @@ export abstract class BaseRepository<
     options?: QueryOptions,
   ): Promise<T[]> {
     return this.entityModel.find(filter, projection, options).exec();
+  }
+
+  async aggregation(pipeline: PipelineStage[]): Promise<any[]> {
+    return this.entityModel.aggregate(pipeline).exec();
   }
 
   async findWithPagination(

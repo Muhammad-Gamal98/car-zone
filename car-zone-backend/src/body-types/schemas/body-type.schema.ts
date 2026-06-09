@@ -21,6 +21,9 @@ export class BodyType {
 
   @Prop()
   description?: string;
+
+  @Prop({ type: Boolean, default: true })
+  isEnabled?: boolean;
 }
 
 export const BodyTypeSchema = SchemaFactory.createForClass(BodyType);

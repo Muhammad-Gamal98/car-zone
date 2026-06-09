@@ -7,6 +7,7 @@ import {
   IsInt,
   Min,
   Max,
+  IsBoolean,
 } from 'class-validator';
 import { PaginationDto } from '../../common/dto/pagination.dto';
 import { CarCondition, ServiceHistory } from '../enums/used-car.enums';
@@ -113,4 +114,12 @@ export class FilterUsedCarsDto extends PaginationDto {
   @IsOptional()
   @IsString()
   search?: string;
+
+  @ApiPropertyOptional({
+    example: true,
+    description: 'Include only enabled listings',
+  })
+  @IsOptional()
+  @IsBoolean()
+  isEnabled?: boolean;
 }

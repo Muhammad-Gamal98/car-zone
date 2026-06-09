@@ -65,4 +65,9 @@ export class FilterCarsDto extends PaginationDto {
   @IsOptional()
   @IsBoolean()
   isFeatured?: boolean;
+
+  @ApiPropertyOptional({ description: 'Include only enabled listings' })
+  @IsOptional()
+  @IsBoolean()
+  isEnabled?: boolean;
 }

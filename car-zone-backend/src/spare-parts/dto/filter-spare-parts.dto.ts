@@ -58,4 +58,12 @@ export class FilterSparePartsDto extends PaginationDto {
   @IsOptional()
   @IsString()
   compatibility?: string;
+
+  @ApiPropertyOptional({
+    description: 'Enable or disable filtering by enabled status',
+    default: true,
+  })
+  @IsBoolean()
+  @IsOptional()
+  isEnabled?: boolean;
 }

@@ -11,15 +11,12 @@ export const Pagination: React.FC<PaginationProps> = ({
   totalPages,
   onPageChange,
 }) => {
-  console.log("🚀 ~ Pagination ~ totalPages:", totalPages);
-  console.log("🚀 ~ Pagination ~ currentPage:", currentPage);
   //   if (totalPages <= 1) return null;
 
   const pages = [];
   for (let i = 1; i <= totalPages; i++) {
     pages.push(i);
   }
-  console.log("🚀 ~ Pagination ~ pages:", pages);
 
   return (
     <nav className="flex justify-center mt-8">

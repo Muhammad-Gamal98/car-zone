@@ -18,6 +18,7 @@ export enum ReservationStatus {
   CONFIRMED = 'confirmed',
   CANCELLED = 'cancelled',
   COMPLETED = 'completed',
+  REJECTED = 'rejected',
 }
 
 @Schema({

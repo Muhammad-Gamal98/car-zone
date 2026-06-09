@@ -64,6 +64,7 @@ export class SparePartsController {
     return this.sparePartsService.findByPartNumber(partNumber);
   }
 
+  @IsPublic()
   @Get(':id')
   @ApiOperation({ summary: 'Get a spare part by ID' })
   @ApiParam({ name: 'id', description: 'Spare part ID' })
@@ -83,6 +84,15 @@ export class SparePartsController {
     @Body() updateSparePartDto: UpdateSparePartDto,
   ) {
     return this.sparePartsService.update(id, updateSparePartDto);
+  }
+
+  @Patch(':id/enable')
+  @ApiOperation({ summary: 'Enable or disable a spare part' })
+  @ApiParam({ name: 'id', description: 'Spare part ID' })
+  @ApiResponse({ status: 200, description: 'Spare part enabled successfully' })
+  @ApiResponse({ status: 404, description: 'Spare part not found' })
+  enable(@Param('id') id: string, @Body('isEnabled') isEnabled: boolean) {
+    return this.sparePartsService.update(id, { isEnabled });
   }
 
   @Delete(':id')

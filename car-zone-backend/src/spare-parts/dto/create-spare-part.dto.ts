@@ -43,6 +43,12 @@ export class CreateSparePartDto {
   @IsNotEmpty()
   image: string;
 
+  @ApiPropertyOptional({ description: 'Additional image URLs', type: [String] })
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  images?: string[];
+
   @ApiProperty({ description: 'Part description' })
   @IsString()
   @IsNotEmpty()
@@ -77,4 +83,12 @@ export class CreateSparePartDto {
   @IsEnum(PartCondition)
   @IsOptional()
   condition?: PartCondition;
+
+  @ApiPropertyOptional({
+    description: 'Enable or disable the part',
+    default: true,
+  })
+  @IsBoolean()
+  @IsOptional()
+  isEnabled?: boolean;
 }

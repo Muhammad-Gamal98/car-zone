@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateFuelTypeDto {
@@ -14,4 +14,11 @@ export class CreateFuelTypeDto {
   @IsString()
   @IsOptional()
   description?: string;
+  @ApiPropertyOptional({
+    description: 'Enable or disable the fuel type',
+    default: true,
+  })
+  @IsBoolean()
+  @IsOptional()
+  isEnabled?: boolean;
 }

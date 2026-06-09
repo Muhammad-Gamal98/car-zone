@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { CarZoneLogo } from "./CarZoneLogo";
+import { UserMenu } from "./UserMenu";
 
 export function Navigation() {
   const location = useLocation();
@@ -63,6 +64,7 @@ export function Navigation() {
             >
               Contact Us
             </Link>
+            <UserMenu />
           </div>
         </div>
       </div>

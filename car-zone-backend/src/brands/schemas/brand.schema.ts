@@ -28,6 +28,9 @@ export class Brand {
 
   @Prop({ type: String, required: false })
   description?: string;
+
+  @Prop({ type: Boolean, default: true })
+  isEnabled?: boolean;
 }
 
 export const BrandSchema = SchemaFactory.createForClass(Brand);

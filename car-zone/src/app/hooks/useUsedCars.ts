@@ -29,3 +29,18 @@ export function useUsedCarBrands() {
     },
   });
 }
+
+export function useUsedCarDetails(carId?: string) {
+  if (!carId) {
+    throw new Error("Used Car ID is required to fetch used car details");
+  }
+  return useQuery({
+    queryKey: ["usedCarDetails", carId],
+    queryFn: async () => {
+      const res = await fetch(`${API_HOST}/used-cars/${carId}`);
+      const json = await res.json();
+      if (!res.ok) throw new Error("Failed to fetch used car details");
+      return json;
+    },
+  });
+}

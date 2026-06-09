@@ -9,6 +9,7 @@ import {
   Min,
   Max,
   IsInt,
+  IsBoolean,
 } from 'class-validator';
 import { CarCondition, ServiceHistory } from '../enums/used-car.enums';
 
@@ -120,4 +121,8 @@ export class CreateUsedCarDto {
   })
   @IsEnum(ServiceHistory)
   serviceHistory: ServiceHistory;
+
+  @ApiProperty({ example: true, description: 'Is the listing enabled' })
+  @IsBoolean()
+  isEnabled: boolean;
 }

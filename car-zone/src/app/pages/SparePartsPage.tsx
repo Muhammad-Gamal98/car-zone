@@ -12,7 +12,12 @@ import {
 } from "../hooks/useSpareParts";
 import { Spinner } from "../components/Spinner";
 import { Pagination } from "../components/Pagination";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import {
+  useSearchParams,
+  useNavigate,
+  Link,
+  useLocation,
+} from "react-router-dom";
 
 interface PartsFilters {
   categories: string[];
@@ -364,33 +369,49 @@ function SparePartCard({ part }: { part: ISparePart }) {
 
   return (
     <div className="bg-white rounded-lg overflow-hidden border border-gray-200 transition-all hover:shadow-lg group">
-      <div className="aspect-square overflow-hidden bg-gray-100 relative">
-        <img
-          src={part.image}
-          alt={part.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
-        <div className="absolute top-3 right-3">
-          <span
-            className={`px-3 py-1 rounded-full text-xs ${getConditionColor(part.condition)}`}
-          >
-            {part.condition}
-          </span>
+      <Link
+        to={`/spare-part/${part.id}`}
+        className="block"
+        state={{ from: location.pathname }}
+      >
+        <div className="aspect-square overflow-hidden bg-gray-100 relative">
+          <img
+            src={part.image}
+            alt={part.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div className="absolute top-3 right-3">
+            <span
+              className={`px-3 py-1 rounded-full text-xs ${getConditionColor(part.condition)}`}
+            >
+              {part.condition}
+            </span>
+          </div>
         </div>
-      </div>
+      </Link>
 
       <div className="p-5">
         <div className="flex items-start justify-between mb-2">
-          <h3 className="text-lg text-black">{part.name}</h3>
+          <Link
+            to={`/spare-part/${part.id}`}
+            className="block"
+            state={{ from: location.pathname }}
+          >
+            <h3 className="text-lg text-black">{part.name}</h3>
+          </Link>
           {part.inStock ? (
             <CheckCircle size={20} className="text-green-600 flex-shrink-0" />
           ) : (
             <XCircle size={20} className="text-red-600 flex-shrink-0" />
           )}
         </div>
-
-        <p className="text-sm text-gray-600 mb-2">{part.brand}</p>
-
+        <Link
+          to={`/spare-part/${part.id}`}
+          className="block"
+          state={{ from: location.pathname }}
+        >
+          <p className="text-sm text-gray-600 mb-2">{part.brand}</p>
+        </Link>
         <div className="flex items-center gap-2 mb-3">
           <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
             {part.category}
@@ -413,17 +434,13 @@ function SparePartCard({ part }: { part: ISparePart }) {
             <span className="text-sm text-red-600">Out of Stock</span>
           )}
         </div>
-
-        <button
-          disabled={!part.inStock}
-          className={`w-full px-4 py-2 rounded-lg transition-colors ${
-            part.inStock
-              ? "bg-black text-white hover:bg-gray-800"
-              : "bg-gray-200 text-gray-400 cursor-not-allowed"
-          }`}
+        <Link
+          to={`/spare-part/${part.id}`}
+          state={{ from: location.pathname }}
+          className="block w-full bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors text-center"
         >
-          {part.inStock ? "Add to Cart" : "Notify When Available"}
-        </button>
+          View Details
+        </Link>
 
         {part.compatibility.length > 0 && (
           <div className="mt-3 pt-3 border-t border-gray-200">

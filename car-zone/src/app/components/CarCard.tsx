@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { href, Link, useLocation } from "react-router-dom";
 import { ICar } from "../data/cars";
 import { Fuel, Gauge, Users } from "lucide-react";
 
@@ -10,6 +10,8 @@ interface CarCardProps {
 
 export function CarCard({ car, onAddToCompare, isInCompare }: CarCardProps) {
   // Defensive: handle both string and object for brand, fuelType, transmission
+  // const location = useLocation();
+  // console.log("🚀 ~ CarCard ~ location:", location);
   const brand = typeof car.brand === "object" ? car.brand.name : car.brand;
   const fuelType =
     typeof car.fuelType === "object" ? car.fuelType.name : car.fuelType;
@@ -20,7 +22,11 @@ export function CarCard({ car, onAddToCompare, isInCompare }: CarCardProps) {
 
   return (
     <div className="bg-white rounded-lg overflow-hidden border border-gray-200 transition-all hover:shadow-lg group">
-      <Link to={`/car/${car.id}`} className="block">
+      <Link
+        to={`/car/${car.id}`}
+        className="block"
+        state={{ from: location.pathname }}
+      >
         <div className="aspect-[4/3] overflow-hidden bg-gray-100">
           <img
             src={car.image}
@@ -31,7 +37,7 @@ export function CarCard({ car, onAddToCompare, isInCompare }: CarCardProps) {
       </Link>
 
       <div className="p-5">
-        <Link to={`/car/${car.id}`}>
+        <Link to={`/car/${car.id}`} state={{ from: location.pathname }}>
           <h3 className="text-xl text-black mb-1 group-hover:text-gray-700 transition-colors">
             {brand} {car.model}
           </h3>
@@ -61,6 +67,7 @@ export function CarCard({ car, onAddToCompare, isInCompare }: CarCardProps) {
           <Link
             to={`/car/${car.id}`}
             className="flex-1 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors text-center"
+            state={{ from: location.pathname }}
           >
             View Details
           </Link>

@@ -21,6 +21,8 @@ export class Transmission {
 
   @Prop()
   description?: string;
+  @Prop({ type: Boolean, default: true })
+  isEnabled?: boolean;
 }
 
 export const TransmissionSchema = SchemaFactory.createForClass(Transmission);

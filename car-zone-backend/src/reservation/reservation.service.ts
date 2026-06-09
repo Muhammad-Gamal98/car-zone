@@ -69,7 +69,16 @@ export class ReservationService {
           ...(limit ? { limit, skip } : {}),
           ...(page ? { page } : {}),
           populate: [
-            { path: 'typeId' },
+            {
+              path: 'typeId',
+              populate: [
+                { path: 'brand', select: 'name', strictPopulate: false },
+                { path: 'bodyType', select: 'name', strictPopulate: false },
+                { path: 'fuelType', select: 'name', strictPopulate: false },
+                { path: 'transmission', select: 'name', strictPopulate: false },
+              ],
+              // strictPopulate: false, // allow populating across multiple collections
+            },
             { path: 'userId', select: 'email userName phone address' },
           ],
         },
@@ -98,18 +107,48 @@ export class ReservationService {
   }
 
   // ─── Get My Reservations (user) ──────────────────────────
-  async findMyReservations(userId: string): Promise<ReservationDocument[]> {
-    return this.reservationRepository.findByUserId(userId);
+  async findMyReservations(
+    userId: string,
+    filterDto: FilterReservationDto,
+  ): Promise<ReservationDocument[]> {
+    const filter: any = this.buildFilter(filterDto);
+    filter.userId = new Types.ObjectId(userId);
+    console.log(
+      '🚀 ~ ReservationService ~ findMyReservations ~ filter:',
+      filter,
+    );
+    return this.reservationRepository.findAll(
+      filter,
+      {},
+      {
+        populate: [
+          {
+            path: 'typeId',
+            populate: [
+              { path: 'brand', select: 'name', strictPopulate: false },
+              { path: 'bodyType', select: 'name', strictPopulate: false },
+              { path: 'fuelType', select: 'name', strictPopulate: false },
+              { path: 'transmission', select: 'name', strictPopulate: false },
+            ],
+            // strictPopulate: false, // allow populating across multiple collections
+          },
+          { path: 'userId', select: 'email userName phone address' },
+        ],
+      },
+    );
   }
 
   // ─── Get One Reservation ─────────────────────────────────
-  async findOne(id: string): Promise<ReservationDocument> {
+  async findOneById(id: string): Promise<ReservationDocument> {
     const reservation = await this.reservationRepository.findById(id);
     if (!reservation) throw new NotFoundException('Reservation not found');
     return reservation;
   }
   // ─── Get One My Reservation (user) ───────────────────────
-  async findMyOne(id: string, userId: string): Promise<ReservationDocument> {
+  async findMyOneById(
+    id: string,
+    userId: string,
+  ): Promise<ReservationDocument> {
     const reservation = await this.reservationRepository.findByIdAndUserId(
       id,
       userId,

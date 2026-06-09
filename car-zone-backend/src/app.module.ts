@@ -15,6 +15,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { ReservationModule } from './reservation/reservation.module';
+import { MaintenanceModule } from './maintenance/maintenance.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { ReservationModule } from './reservation/reservation.module';
     SparePartsModule,
     UsedCarsModule,
     ReservationModule,
+    MaintenanceModule,
   ],
   controllers: [AppController],
   providers: [

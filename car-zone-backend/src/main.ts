@@ -43,7 +43,10 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
-  app.enableCors();
+  app.enableCors({
+    origin: 'http://localhost:5173',
+    credentials: true,
+  });
   await app.listen(3000);
   console.log('Application is running on: http://localhost:3000');
   console.log('Swagger docs available at: http://localhost:3000/api');

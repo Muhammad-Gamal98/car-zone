@@ -1,5 +1,6 @@
 import {
   IsArray,
+  IsBoolean,
   IsMongoId,
   IsNotEmpty,
   IsNumber,
@@ -99,4 +100,17 @@ export class CreateCarDto {
   @IsString()
   @IsNotEmpty()
   description: string;
+
+  @ApiPropertyOptional({
+    description: 'Whether the car is featured',
+    example: false,
+  })
+  @IsBoolean()
+  @IsOptional()
+  isFeatured?: boolean;
+
+  @ApiProperty({ description: 'Whether the car is enabled', example: true })
+  @IsBoolean()
+  @IsOptional()
+  isEnabled?: boolean;
 }

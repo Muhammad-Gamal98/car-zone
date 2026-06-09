@@ -55,6 +55,15 @@ export class CarsController {
     return this.carsService.update(id, updateCarDto);
   }
 
+  @Patch(':id/enable')
+  @ApiOperation({ summary: 'Enable a car' })
+  @ApiParam({ name: 'id', description: 'Car ID' })
+  @ApiResponse({ status: 200, description: 'Car enabled successfully' })
+  @ApiResponse({ status: 404, description: 'Car not found' })
+  enable(@Param('id') id: string, @Body('isEnabled') isEnabled: boolean) {
+    return this.carsService.update(id, { isEnabled });
+  }
+
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a car' })
   @ApiParam({ name: 'id', description: 'Car ID' })

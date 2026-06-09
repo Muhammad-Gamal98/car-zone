@@ -9,13 +9,12 @@ import { ICar } from "../data/cars";
 
 export function BrowseCarsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   // Initialize page from search param, default to 1
   const initialPage = parseInt(searchParams.get("page") || "1", 10);
   const [page, setPage] = useState(initialPage);
   const [compareCars, setCompareCars] = useState<ICar[]>([]);
 
-  const { data, isLoading, isError } = useCars();
+  const { data, isLoading, isError } = useCars({ page, limit: 5 });
 
   const cars = data?.data || [];
   const meta = data?.meta || {};

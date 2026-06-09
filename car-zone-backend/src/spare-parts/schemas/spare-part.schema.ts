@@ -22,6 +22,9 @@ export class SparePart {
   @Prop({ required: true })
   image: string;
 
+  @Prop({ type: [String], default: [] })
+  images?: string[];
+
   @Prop({ required: true })
   description: string;
 
@@ -39,6 +42,9 @@ export class SparePart {
 
   @Prop({ required: true, enum: PartCondition, default: PartCondition.NEW })
   condition: PartCondition;
+
+  @Prop({ type: Boolean, default: true })
+  isEnabled?: boolean;
 }
 
 export const SparePartSchema = SchemaFactory.createForClass(SparePart);

@@ -49,8 +49,11 @@ export class ReservationController {
   @UseGuards(RolesGuard)
   @Roles(UserRole.USER)
   @Get('my')
-  async findMy(@GetUser('sub') userId: string) {
-    return this.reservationService.findMyReservations(userId);
+  async findMy(
+    @GetUser('sub') userId: string,
+    @Query() filterDto: FilterReservationDto,
+  ) {
+    return this.reservationService.findMyReservations(userId, filterDto);
   }
 
   // GET /reservations/my/:id — user gets details of one reservation
@@ -58,7 +61,7 @@ export class ReservationController {
   @Roles(UserRole.USER)
   @Get('my/:id')
   findMyOne(@Param('id') id: string, @GetUser('sub') userId: string) {
-    return this.reservationService.findMyOne(id, userId);
+    return this.reservationService.findMyOneById(id, userId);
   }
 
   // GET /reservations/:id ─── admin gets one reservation details ─────────────────────────────────
@@ -66,7 +69,7 @@ export class ReservationController {
   @Roles(UserRole.ADMIN)
   @Get(':id')
   async findOne(@Param('id') id: string) {
-    return this.reservationService.findOne(id);
+    return this.reservationService.findOneById(id);
   }
 
   // PATCH /reservations/:id/cancel — user cancels their own reservation ───────────────────────────

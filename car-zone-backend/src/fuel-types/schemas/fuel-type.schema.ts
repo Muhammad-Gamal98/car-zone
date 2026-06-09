@@ -21,6 +21,8 @@ export class FuelType {
 
   @Prop()
   description?: string;
+  @Prop({ type: Boolean, default: true })
+  isEnabled?: boolean;
 }
 
 export const FuelTypeSchema = SchemaFactory.createForClass(FuelType);

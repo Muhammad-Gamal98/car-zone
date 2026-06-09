@@ -303,7 +303,11 @@ function UsedCarCard({ car }: { car: IUsedCar }) {
 
   return (
     <div className="bg-white rounded-lg overflow-hidden border border-gray-200 transition-all hover:shadow-lg group">
-      <Link to={`/used-car/${car.id}`} className="block">
+      <Link
+        to={`/used-cars/${car.id}`}
+        className="block"
+        state={{ from: location.pathname }}
+      >
         <div className="aspect-[4/3] overflow-hidden bg-gray-100 relative">
           <img
             src={car.image}
@@ -321,7 +325,7 @@ function UsedCarCard({ car }: { car: IUsedCar }) {
       </Link>
 
       <div className="p-5">
-        <Link to={`/used-car/${car.id}`}>
+        <Link to={`/used-cars/${car.id}`} state={{ from: location.pathname }}>
           <h3 className="text-xl text-black mb-1 group-hover:text-gray-700 transition-colors">
             {car.year} {car.brand} {car.model}
           </h3>
@@ -359,7 +363,8 @@ function UsedCarCard({ car }: { car: IUsedCar }) {
         </div>
 
         <Link
-          to={`/used-car/${car.id}`}
+          to={`/used-cars/${car.id}`}
+          state={{ from: location.pathname }}
           className="block w-full bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors text-center"
         >
           View Details

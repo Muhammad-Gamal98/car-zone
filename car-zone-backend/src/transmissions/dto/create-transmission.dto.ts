@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateTransmissionDto {
@@ -14,4 +14,12 @@ export class CreateTransmissionDto {
   @IsString()
   @IsOptional()
   description?: string;
+
+  @ApiPropertyOptional({
+    description: 'Enable or disable the transmission',
+    default: true,
+  })
+  @IsBoolean()
+  @IsOptional()
+  isEnabled?: boolean;
 }

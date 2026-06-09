@@ -90,6 +90,7 @@ export class UsedCarsController {
     return Object.values(ServiceHistory);
   }
 
+  @IsPublic()
   @Get(':id')
   @ApiOperation({ summary: 'Get a used car by ID' })
   @ApiParam({ name: 'id', description: 'Used car ID' })
@@ -115,6 +116,15 @@ export class UsedCarsController {
   @ApiResponse({ status: 404, description: 'Used car not found' })
   update(@Param('id') id: string, @Body() updateUsedCarDto: UpdateUsedCarDto) {
     return this.usedCarsService.update(id, updateUsedCarDto);
+  }
+
+  @Patch(':id/enable')
+  @ApiOperation({ summary: 'Enable a used car listing' })
+  @ApiParam({ name: 'id', description: 'Used car ID' })
+  @ApiResponse({ status: 200, description: 'Used car enabled successfully' })
+  @ApiResponse({ status: 404, description: 'Used car not found' })
+  enable(@Param('id') id: string, @Body('isEnabled') isEnabled: boolean) {
+    return this.usedCarsService.update(id, { isEnabled });
   }
 
   @Delete(':id')

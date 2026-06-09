@@ -21,6 +21,12 @@ export class RolesGuard implements CanActivate {
       return true;
     }
     const { user } = context.switchToHttp().getRequest();
+    console.log(
+      '🚀 ~ RolesGuard ~ canActivate ~  context.switchToHttp().getRequest();:',
+      context.switchToHttp().getRequest(),
+    );
+    console.log('🚀 ~ RolesGuard ~ canActivate ~ user:', user);
+    console.log('🚀 ~ RolesGuard ~ canActivate ~ user:', user);
     if (!requiredRoles.includes(user.role)) {
       throw new ForbiddenException(
         'You do not have permission to access this resource',

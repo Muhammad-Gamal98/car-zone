@@ -101,6 +101,10 @@ export class UsedCar {
   @ApiProperty({ enum: ServiceHistory, example: ServiceHistory.FULL })
   @Prop({ required: true, enum: ServiceHistory })
   serviceHistory: ServiceHistory;
+
+  @ApiProperty({ example: true })
+  @Prop({ type: Boolean, default: true })
+  isEnabled: boolean;
 }
 
 export const UsedCarSchema = SchemaFactory.createForClass(UsedCar);

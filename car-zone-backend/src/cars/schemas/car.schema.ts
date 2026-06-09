@@ -66,6 +66,9 @@ export class Car {
 
   @Prop({ type: Boolean, default: false })
   isFeatured?: boolean;
+
+  @Prop({ type: Boolean, default: true })
+  isEnabled?: boolean;
 }
 
 export const CarSchema = SchemaFactory.createForClass(Car);

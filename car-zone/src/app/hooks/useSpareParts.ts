@@ -41,3 +41,16 @@ export function useSparePartBrands() {
     },
   });
 }
+
+export function useSparePartDetails(id?: string) {
+  return useQuery({
+    queryKey: ["sparePart", id],
+    queryFn: async () => {
+      const res = await fetch(`${API_HOST}/spare-parts/${id}`);
+      const json = await res.json();
+      if (!res.ok) throw new Error("Failed to fetch spare part details");
+      return json;
+    },
+    enabled: !!id,
+  });
+}
